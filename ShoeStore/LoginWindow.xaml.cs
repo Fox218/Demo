@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ShoeStore.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,6 +23,38 @@ namespace ShoeStore
         public LoginWindow()
         {
             InitializeComponent();
+        }
+
+        private void LoginButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Если в авторизации будет ошибка, будет вызван блок catch 
+            try
+            {
+                string login = EnterLogin.Text;
+                string password = EnterPassword.Password;
+
+                User_ user = AppConnect.entities.User_.FirstOrDefault(u => u.login == login && u.password == password);
+
+                if (user != null)
+                {
+                    MessageBox.Show("Неправильный пароль или логин");
+
+                }
+                else 
+                {
+                    // Передаем найденного пользователя в статическое (общие для всех) поле
+                    AppConnect.CurrentUser = user;
+
+                    MainWindow mainWindow = new MainWindow();
+                    mainWindow.Show();
+                    Close();
+                }
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(ex.Message);   
+            }
         }
     }
 }

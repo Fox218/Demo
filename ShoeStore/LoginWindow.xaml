@@ -22,7 +22,8 @@
                    />
 
             <TextBox FontSize="25"
-                     Margin="10"/>
+                     Margin="10"
+                     x:Name="EnterLogin"/>
             
             <Label Content="Пароль"
                    FontSize="24" 
@@ -32,12 +33,15 @@
                    />
             
             <PasswordBox FontSize="25"
-                         Margin="10"/>
+                         Margin="10"
+                         x:Name="EnterPassword"/>
             
             <Button Content="Войти"
                     FontSize="20"
                     Margin="5"
                     Width="150"
+                    x:Name="LoginButton"
+                    Click="LoginButton_Click" 
                     />
             
             <Button Content="Войти как гость"

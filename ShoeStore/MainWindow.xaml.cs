@@ -23,6 +23,20 @@ namespace ShoeStore
         public MainWindow()
         {
             InitializeComponent();
+
+            if (AppConnect.CurrentUser != null)
+            {
+                string role = AppConnect.CurrentUser.Role_.name;
+                if (role == "Администратор" || role == "Менеджнр")
+                {
+                    TestField.Text = $"Пользователь {AppConnect.CurrentUser.name} - {role}";
+                }
+                else if (role == "Авторизированный клиент")
+                {
+                    TestField.Text = "Ты ничего не можешь делать тут, проваливай";
+                }
+
+            }
         }
     }
 }
